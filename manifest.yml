@@ -1,0 +1,30 @@
+lzc-sdk-version: "0.1"
+name: WeddingShare
+package: xyz.mxue.weddingshare
+version: 0.0.1
+description: 供客人查看和放下重要日子照片的地方
+homepage: https://github.com/Cirx08/WeddingShare
+author: Cirx08
+application:
+  subdomain: weddingshare
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://wedding-share.xyz.mxue.weddingshare.lzcapp:5000/
+services:
+  wedding-share:
+    image: registry.lazycat.cloud/mxuexxmy/cirx08/wedding_share:1e6416028757b813
+    environment:
+      - TITLE=WeddingShare
+      - LOGO=Url
+      - GALLERY_COLUMNS=4
+      - GALLERY_ALLOWED_FILE_TYPES=.jpg,.jpeg,.png
+      - GALLERY_MAX_FILE_SIZE_MB=10
+      - GALLERY_SECRET_KEY=password
+    binds:
+      - /lzcapp/var/config:/app/config
+      - /lzcapp/var/thumbnails:/app/wwwroot/thumbnails
+      - /lzcapp/var/uploads:/app/wwwroot/uploads

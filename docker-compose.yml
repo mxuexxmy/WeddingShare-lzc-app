@@ -1,0 +1,28 @@
+services:
+  wedding-share:
+    container_name: WeddingShare
+    image: cirx08/wedding_share:latest
+    ports:
+      - '8080:5000'
+    environment:
+      TITLE: 'WeddingShare'
+      LOGO: 'Url'
+      GALLERY_COLUMNS: 4
+      GALLERY_ALLOWED_FILE_TYPES: '.jpg,.jpeg,.png'
+      GALLERY_MAX_FILE_SIZE_MB: 10
+      GALLERY_SECRET_KEY: 'password'
+    volumes:
+      - data-volume-config:/app/config
+      - data-volume-thumbnails:/app/wwwroot/thumbnails
+      - data-volume-uploads:/app/wwwroot/uploads
+    network_mode: bridge
+    hostname: wedding-share
+
+volumes:
+  data-volume-config:
+    name: WeddingShare-Config
+  data-volume-thumbnails:
+    name: WeddingShare-Thumbnails
+  data-volume-uploads:
+    name: WeddingShare-Uploads
+

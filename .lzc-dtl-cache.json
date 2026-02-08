@@ -1,0 +1,34 @@
+{
+  "name": "WeddingShare",
+  "package": "xyz.mxue.weddingshare",
+  "description": "供客人查看和放下重要日子照片的地方",
+  "homepage": "https://github.com/Cirx08/WeddingShare",
+  "author": "Cirx08",
+  "app_features": [],
+  "subdomain": "weddingshare",
+  "version": "0.0.1",
+  "iconPath": "logo.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "wedding-share_8080_5000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_cirx08_wedding_share_latest": {
+    "originalImage": "cirx08/wedding_share:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/cirx08/wedding_share:1e6416028757b813",
+    "timestamp": "2025-04-16T15:23:00.605Z"
+  },
+  "wedding-share_volume_data-volume-config_/app/config_action": "emptyDir",
+  "wedding-share_volume_/app/config_location": "app_data",
+  "wedding-share_volume_data-volume-thumbnails_/app/wwwroot/thumbnails_action": "emptyDir",
+  "wedding-share_volume_/app/wwwroot/thumbnails_location": "app_data",
+  "wedding-share_volume_data-volume-uploads_/app/wwwroot/uploads_action": "emptyDir",
+  "wedding-share_volume_/app/wwwroot/uploads_location": "app_data"
+}
